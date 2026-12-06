@@ -2,10 +2,11 @@
 // identity's icons in the pages: <HeraldIcon> registered globally, and a page whose frontmatter names an `icon:`
 // shows that icon above its title (the doc-before slot). Wide Mermaid diagrams shrink to the column down to 0.75 of their
 // size, and scroll past it (floorDiagrams).
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import { h } from 'vue'
 import { onContentUpdated, useData } from 'vitepress'
 import HeraldIcon from './HeraldIcon.vue'
+import './fonts.css'
 import './custom.css'
 
 // Mermaid draws each diagram with width 100% and its natural width as max-width, so a wide one shrinks to the column

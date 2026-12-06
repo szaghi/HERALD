@@ -3,12 +3,9 @@
    Gin-getsu leaves the family's warm washi for a cool silver paper (#eef0f2) and a deeper night (#0b0e13).
    The letter and the seal take the ice blue (#8cc8ff at night, #2f6fb5 by day); links and the
    primary button use #235d9c by day. The moon and skein greys are for the mark only, never text. */
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --vp-font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --herald-font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+  --herald-font-display: var(--sumi-font-display);
   /* ground: silver paper */
   --vp-c-bg: #eef0f2;
   --vp-c-bg-alt: #e4e7eb;
@@ -89,13 +86,13 @@
   --vp-code-block-bg: #080a0e;
 }
 
-/* names in the display face, tracked wide */
+/* names in the display face */
 .VPNavBarTitle .title,
 .VPHero .name,
 .VPHero .name .clip {
   font-family: var(--herald-font-display);
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-weight: var(--sumi-font-display-weight);
+  letter-spacing: var(--sumi-font-display-tracking);
 }
 .VPHero .name .clip {
   background: none;
