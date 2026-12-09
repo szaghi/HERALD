@@ -189,3 +189,25 @@
    a diagram that would need more scrolls sideways instead. */
 .vp-doc .mermaid { overflow-x: auto; }
 .vp-doc .mermaid svg { display: block; margin: 0 auto; }
+
+/* ---------- Layout (not identity): the gallery of the home page ----------
+   Terminal windows rendered by scripts/gallery.sh, each in a light and a dark drawing: the page shows the one of its
+   theme. Three to a row on a wide screen, one on a phone. */
+.vp-doc .herald-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 16px 0;
+}
+.vp-doc .herald-gallery figure { margin: 0; }
+.vp-doc .herald-gallery figure p { margin: 0; }
+.vp-doc .herald-gallery img { width: 100%; height: auto; }
+.vp-doc .herald-gallery figcaption p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.vp-doc .herald-gallery .dark-only { display: none; }
+.dark .vp-doc .herald-gallery .light-only { display: none; }
+.dark .vp-doc .herald-gallery .dark-only { display: block; }

@@ -6,20 +6,17 @@
   <img src="docs/public/logo.svg" alt="HERALD, a wild goose carrying a letter across the moon" width="320">
 </picture>
 
-# HERALD
-
 #### *The MPI handler of HPC codes: one object that knows where the program runs and speaks for its ranks*
 
 ### **H**PC **E**nvironment, **R**anks, **A**ccounting, **L**ogging, **D**evices
 
 > Ranks and node topology, named timers reduced over the ranks, the memory budget of a rank, messages with the rank
 > prefix, a fatal path that stops every rank, and the binding of ranks to devices, in modern Fortran with no
-> dependencies. It replaces the `mpih_object` classes that ADAM and FUNDAL each carried.
+> dependencies.
 
 [![Version](https://img.shields.io/github/v/release/szaghi/HERALD?label=version)](https://github.com/szaghi/HERALD/releases)
 [![CI](https://github.com/szaghi/HERALD/actions/workflows/ci.yml/badge.svg)](https://github.com/szaghi/HERALD/actions/workflows/ci.yml)
 [![Matrix](https://github.com/szaghi/HERALD/actions/workflows/matrix.yml/badge.svg)](https://github.com/szaghi/HERALD/actions/workflows/matrix.yml)
-[![Docs examples](https://github.com/szaghi/HERALD/actions/workflows/docs-examples.yml/badge.svg)](https://github.com/szaghi/HERALD/actions/workflows/docs-examples.yml)
 [![Fortran](https://img.shields.io/badge/Fortran-modern-734f96?logo=fortran&logoColor=white)](https://fortran-lang.org)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-blue)](LICENSE.gpl3.md)
 [![License: BSD-2](https://img.shields.io/badge/license-BSD--2--Clause-blue)](LICENSE.bsd-2.md)
@@ -43,6 +40,14 @@
 </table>
 </div>
 
+<table>
+<tr>
+<td width="33%"><a href="https://szaghi.github.io/HERALD/tutorial/01-ranks"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/gallery/ranks-dark.svg"><img src="docs/public/gallery/ranks.svg" alt="Three ranks print through the handler: each message opens with its rank prefix, the facts of the run come from rank 0 alone"></picture></a><br><sub><b>Ranks and messages</b>: every line carries the rank that wrote it</sub></td>
+<td width="33%"><a href="https://szaghi.github.io/HERALD/tutorial/02-errors"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/gallery/errors-dark.svg"><img src="docs/public/gallery/errors.svg" alt="Rank 1 calls error_stop while rank 0 waits in a barrier: the run ends with rank 1's message and exit status 1"></picture></a><br><sub><b>An error stops every rank</b>: one rank's message, exit status 1</sub></td>
+<td width="33%"><a href="https://szaghi.github.io/HERALD/tutorial/03-timers"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/public/gallery/timers-dark.svg"><img src="docs/public/gallery/timers.svg" alt="A named timer on two ranks: the calls of all the ranks, the fastest and the slowest rank, the imbalance, the CPU over wall time"></picture></a><br><sub><b>Timers over the ranks</b>: calls, extremes, imbalance, CPU over wall</sub></td>
+</tr>
+</table>
+
 **[Full documentation](https://szaghi.github.io/HERALD/)**: [start](https://szaghi.github.io/HERALD/guide/) · [tutorial](https://szaghi.github.io/HERALD/tutorial/) · [cookbook](https://szaghi.github.io/HERALD/cookbook/) · [reference](https://szaghi.github.io/HERALD/reference/) · [API](https://szaghi.github.io/HERALD/api/)
 
 </div>
@@ -55,6 +60,12 @@
 git clone https://github.com/szaghi/HERALD && cd HERALD
 fobis build --mode static-gnu                                 # lib/gnu/static/libherald.a
 fobis build --mode tests-gnu && bash scripts/run_tests.sh     # the test programs, MPI ones on 2 ranks
+```
+
+or the serial library (one rank, no MPI) with the one-line installer, into `~/.local`:
+
+```bash
+curl -fsSL https://github.com/szaghi/HERALD/releases/latest/download/install.sh | bash
 ```
 
 as a FoBiS dependency, in the `fobos` of your project (then `fobis fetch && fobis build`):
@@ -89,8 +100,8 @@ call mpih%finalize                                            ! MPI too, if the 
 ```
 
 The [tutorial](https://szaghi.github.io/HERALD/tutorial/) goes from the first message to the device of a rank; the
-[reference](https://szaghi.github.io/HERALD/reference/) lists every component and method. Coming from ADAM's or
-FUNDAL's handler: [what changes](https://szaghi.github.io/HERALD/guide/migration).
+[cookbook](https://szaghi.github.io/HERALD/cookbook/) has one recipe per task, from timing a GPU region to running
+under Slurm; the [reference](https://szaghi.github.io/HERALD/reference/) lists every component and method.
 
 ## Status
 
@@ -100,6 +111,7 @@ of AMD's HIP runtime (`-DHERALD_HIP`) is written and not compiled by any build m
 ## Authors
 
 **[Stefano Zaghi](https://github.com/szaghi)** · stefano.zaghi@gmail.com
+> *Chief Yak Shaver & Serial Library Resurrector* — trained a goose to carry one rank's bad news to all the others, and timed its flight on every rank: minimum, mean and maximum
 
 ## License
 

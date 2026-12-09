@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="234" viewBox="0 0 540 234" role="img" aria-label="t05_comm: 4 ranks">
+<title>t05_comm: 4 ranks</title>
+<rect x="0.5" y="0.5" width="539" height="233" rx="8" fill="#f6f7f8" stroke="#d6dadf"/>
+<path d="M0.5 32V8.5a8 8 0 0 1 8-8h523a8 8 0 0 1 8 8V32z" fill="#e4e7eb" stroke="#d6dadf"/>
+<circle cx="18" cy="16" r="6" fill="#9aa2ac"/><circle cx="38" cy="16" r="6" fill="#9aa2ac"/><circle cx="58" cy="16" r="6" fill="#9aa2ac"/>
+<text x="270.0" y="21" text-anchor="middle" font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#535a63">t05_comm: 4 ranks</text>
+<text font-family="'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#16191d" xml:space="preserve">
+<tspan x="18" y="59"><tspan fill="#235d9c">$</tspan> mpirun --oversubscribe -np 4 t05_comm</tspan>
+<tspan x="18" y="78">ranks of the run:            4</tspan>
+<tspan x="18" y="97">ranks of my half:            2</tspan>
+<tspan x="18" y="116">the half owns MPI:           F</tspan>
+</text></svg>
