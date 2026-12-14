@@ -9,10 +9,11 @@ year       = 2026
 authors    = Stefano Zaghi
 
 # fobis scaffold: the CI runs in the fortran-toolchains images; the matrix builds tests-$TOOLCHAIN_FAMILY
-# (gnu, nvf, intel) on every Linux vendor and runs scripts/run_tests.sh
+# (gnu, nvf, intel, lfortran) on every Linux vendor and runs scripts/run_tests.sh; linux-lfortran: LFortran, mode
+# tests-lfortran (the LFortran CI of the ecosystem, ~/fortran/lfortran-ci.md)
 [scaffold]
 toolchain = linux-gnu
-matrix    = linux-gnu linux-nvhpc linux-oneapi
+matrix    = linux-gnu linux-nvhpc linux-oneapi linux-lfortran
 fpm       = true
 docs_examples = docs/examples
 
@@ -38,6 +39,7 @@ modes = static-gnu shared-gnu
         tests-gnu tests-gnu-debug tests-gnu-coverage tests-gnu-serial tests-gnu-omp
         tests-nvf tests-nvf-debug tests-nvf-serial tests-nvf-oac static-nvf-oac
         tests-intel tests-intel-debug
+        tests-lfortran
 
 [common-variables]
 # NVIDIA compute capability of the OpenACC modes; override with --varset (e.g. --varset cc80)
@@ -176,6 +178,10 @@ template  = template-tests template-intel-release template-intel template-mpi
 help      = Tests, ifx + MPI, all checks on
 template  = template-tests template-intel template-mpi template-debug
 
+[tests-lfortran]
+help      = Tests, LFortran, optimised (fortran-toolchains matrix: family lfortran; its image's mpif90 wraps LFortran)
+template  = template-tests template-lfortran template-mpi template-release
+
 # ── templates: left wins when a mode lists several, so the role template (lib, tests) comes first ──
 [template-base]
 src             = src/lib/
@@ -199,6 +205,13 @@ cflags   = -c
 template = template-base
 compiler = intel_nextgen
 cflags   = -c $STD_INT
+
+# LFortran does not preprocess .F90 by itself: --cpp is mandatory; it reallocates an allocatable array on assignment
+# only with --realloc-lhs-arrays
+[template-lfortran]
+template = template-base
+compiler = lfortran
+cflags   = -c --cpp --realloc-lhs-arrays
 
 [template-release]
 build_profile = release

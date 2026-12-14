@@ -1,0 +1,14 @@
+# The HERALD tests that fail with LFortran, read by scripts/ci/evaluate.sh: `name  category  note`.
+# A test that fails and is not listed is a regression; a listed one that passes is fixed: remove it.
+#
+# With LFortran's main at 0.69.0-1421-g4c7b34fa2 (ghcr.io/szaghi/fortran-toolchains:lfortran-0.69, the full image: Open
+# MPI built with LFortran) the library does not build: herald_mpi.F90 (and herald_test_toolchain_mpi.F90) save and
+# restore the halting modes around MPI_INIT with IEEE_USUAL, missing from LFortran's ieee_exceptions
+# (lfortran/lfortran#18594: the flag arrays). Since fobis does not link when a compilation fails, CI reports the build
+# failure and runs no test.
+#
+# Measured behind it, in a scratch copy: IEEE_USUAL written as its definition [IEEE_OVERFLOW, IEEE_DIVIDE_BY_ZERO,
+# IEEE_INVALID] hits lfortran/lfortran#19174 (an array constructor of ieee_flag_type in a module procedure writes an
+# unloadable .mod), fixed upstream after this pin (0d886af); with the halting-mode save and restore removed, the MPI
+# build is complete and all 13 tests pass under mpirun, so this list is empty. When LFortran has IEEE_USUAL, make
+# LFortran blocking: drop it from NONBLOCKING_FAMILIES in scripts/ci/matrix.sh.
